@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taleswonderkids.github.io/free-png-downloads/sitemap.xml

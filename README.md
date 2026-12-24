@@ -1,2 +1,3 @@
-# free-png-downloads
-Free PNG downloads - simple landing page, PNG files to be added.
+# Free PNG Downloads
+
+Free high quality copyright-free transparent PNG downloads (apple, elephant, rabbit). GitHub Pages site.
