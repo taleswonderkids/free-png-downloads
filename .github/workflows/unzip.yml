@@ -1,0 +1,27 @@
+name: unzip-site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p /tmp/site
+          unzip -o free-png-downloads-site.zip -d /tmp/site
+          rm -rf /tmp/site/__MACOSX
+          find /tmp/site -name .DS_Store -delete
+          if [ -f /tmp/site/index.html ]; then src=/tmp/site; else d=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1); if [ -n "$d" ]; then src=$(dirname "$d"); else src=/tmp/site; fi; fi
+          echo "Extracting from $src"
+          find "$src" -type f | head -n 200
+          cp -a "$src"/. ./
+          touch .nojekyll
+          rm -f free-png-downloads-site.zip
+          rm -f .github/workflows/unzip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract heavy PNG site files"
+          git push
