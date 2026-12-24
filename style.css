@@ -52,3 +52,5 @@ footer{background:#081630;color:#dbe7ff;text-align:center;padding:40px 5%;margin
 .follow .fb{background:#1877f2}.follow .yt{background:#ff0033}.follow .blog{background:#ff8000}
 footer .follow{margin:18px 0 6px}
 @media(max-width:700px){.hero{padding:20px 5% 28px}.hero h1{font-size:34px;margin:10px 0 8px}.hero-sub{font-size:16px}}
+
+.hero>.blob{position:absolute;z-index:0}
