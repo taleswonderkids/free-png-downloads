@@ -2,7 +2,7 @@ name: unzip-site
 on:
   push:
     branches: [main]
-    paths: [free-png-downloads-site.zip]
+    paths: [free-png-downloads-site.zip, free-png-downloads-site-part1.zip]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,9 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract site zip (overlay, keep existing files)
         run: |
-          unzip -o free-png-downloads-site.zip -d /tmp/site
+          mkdir -p /tmp/site
+          for z in free-png-downloads-site-part1.zip free-png-downloads-site.zip; do if [ -f "$z" ] && [ "$(stat -c%s "$z")" -gt 1000 ]; then unzip -o "$z" -d /tmp/site; fi; done
           cp -a /tmp/site/. .
-          rm -f free-png-downloads-site.zip
+          rm -f free-png-downloads-site.zip free-png-downloads-site-part1.zip
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
